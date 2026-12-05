@@ -1,0 +1,14 @@
+{"vehicle_id": "bus-a", "route_id": "4", "lat": 42.2780, "lon": -83.7480, "timestamp": 1733500800}
+{"vehicle_id": "bus-b", "route_id": "4", "lat": 42.2810, "lon": -83.7520, "timestamp": 1733500800}
+{"vehicle_id": "bus-a", "route_id": "4", "lat": 42.2788, "lon": -83.7472, "timestamp": 1733500830}
+{"vehicle_id": "bus-b", "route_id": "4", "lat": 42.2816, "lon": -83.7512, "timestamp": 1733500830}
+{"vehicle_id": "bus-a", "route_id": "4", "lat": 42.2796, "lon": -83.7464, "timestamp": 1733500860}
+{"vehicle_id": "bus-b", "route_id": "4", "lat": 42.2822, "lon": -83.7504, "timestamp": 1733500860}
+{"vehicle_id": "bus-a", "route_id": "4", "lat": 42.2804, "lon": -83.7456, "timestamp": 1733500890}
+{"vehicle_id": "bus-b", "route_id": "4", "lat": 42.2828, "lon": -83.7496, "timestamp": 1733500890}
+{"vehicle_id": "bus-a", "route_id": "4", "lat": 42.2812, "lon": -83.7448, "timestamp": 1733500920}
+{"vehicle_id": "bus-b", "route_id": "4", "lat": 42.2834, "lon": -83.8300, "timestamp": 1733500920}
+{"vehicle_id": "bus-a", "route_id": "4", "lat": 42.2820, "lon": -83.7440, "timestamp": 1733501160}
+{"vehicle_id": "bus-b", "route_id": "4", "lat": 42.2840, "lon": -83.8292, "timestamp": 1733500950}
+{"vehicle_id": "bus-a", "route_id": "4", "lat": 42.2828, "lon": -83.7432, "timestamp": 1733501190}
+{"vehicle_id": "bus-a", "route_id": "4", "lat": 42.2836, "lon": -83.7424, "timestamp": 1733501220}
