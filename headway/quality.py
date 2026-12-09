@@ -23,6 +23,10 @@ class Gap:
     start: int
     end: int
     seconds: int
+    start_lat: float
+    start_lon: float
+    end_lat: float
+    end_lon: float
 
 
 @dataclass(frozen=True)
@@ -32,6 +36,10 @@ class Jump:
     timestamp: int
     meters: float
     seconds: int
+    from_lat: float
+    from_lon: float
+    to_lat: float
+    to_lon: float
 
 
 def meters_between(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -54,7 +62,17 @@ def find_gaps(positions: list[Position], min_silence: int = 180) -> list[Gap]:
             silence = current.timestamp - previous.timestamp
             if silence >= min_silence:
                 found.append(
-                    Gap(vehicle_id, current.route_id, previous.timestamp, current.timestamp, silence)
+                    Gap(
+                        vehicle_id,
+                        current.route_id,
+                        previous.timestamp,
+                        current.timestamp,
+                        silence,
+                        previous.lat,
+                        previous.lon,
+                        current.lat,
+                        current.lon,
+                    )
                 )
     return sorted(found, key=lambda gap: gap.start)
 
@@ -73,7 +91,19 @@ def find_jumps(positions: list[Position], max_speed: float = 45) -> list[Jump]:
                 continue
             distance = meters_between(previous.lat, previous.lon, current.lat, current.lon)
             if distance / elapsed > max_speed:
-                found.append(Jump(vehicle_id, current.route_id, current.timestamp, distance, elapsed))
+                found.append(
+                    Jump(
+                        vehicle_id,
+                        current.route_id,
+                        current.timestamp,
+                        distance,
+                        elapsed,
+                        previous.lat,
+                        previous.lon,
+                        current.lat,
+                        current.lon,
+                    )
+                )
     return sorted(found, key=lambda jump: jump.timestamp)
 
 

@@ -6,10 +6,12 @@ def point(vehicle, second, lat=42.278, lon=-83.748, route="4"):
 
 
 def test_silence_of_three_minutes_is_a_gap():
-    positions = [point("a", 0), point("a", 30), point("a", 30 + 240)]
+    positions = [point("a", 0), point("a", 30), point("a", 30 + 240, lat=42.29)]
     gaps = find_gaps(positions)
     assert len(gaps) == 1
     assert gaps[0].seconds == 240
+    assert (gaps[0].start_lat, gaps[0].start_lon) == (42.278, -83.748)
+    assert (gaps[0].end_lat, gaps[0].end_lon) == (42.29, -83.748)
 
 
 def test_regular_reports_are_not_a_gap():
@@ -22,6 +24,7 @@ def test_impossible_jump_is_flagged():
     jumps = find_jumps(positions)
     assert len(jumps) == 1
     assert jumps[0].meters > 1000
+    assert (jumps[0].from_lon, jumps[0].to_lon) == (-83.748, -83.828)
 
 
 def test_a_normal_bus_step_is_not_a_jump():

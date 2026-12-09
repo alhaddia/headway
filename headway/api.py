@@ -75,6 +75,10 @@ def findings() -> dict:
                 "start": gap.start,
                 "end": gap.end,
                 "seconds": gap.seconds,
+                "start_lat": gap.start_lat,
+                "start_lon": gap.start_lon,
+                "end_lat": gap.end_lat,
+                "end_lon": gap.end_lon,
             }
             for gap in find_gaps(POSITIONS)
         ],
@@ -85,6 +89,10 @@ def findings() -> dict:
                 "timestamp": jump.timestamp,
                 "meters": round(jump.meters),
                 "seconds": jump.seconds,
+                "from_lat": jump.from_lat,
+                "from_lon": jump.from_lon,
+                "to_lat": jump.to_lat,
+                "to_lon": jump.to_lon,
             }
             for jump in find_jumps(POSITIONS)
         ],
