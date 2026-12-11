@@ -22,7 +22,7 @@ npm test
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. The page reads the API through the Vite proxy.
+Open http://127.0.0.1:5173. The page reads the API through the Vite proxy. Gaps are drawn as dashed lines and jumps as solid lines between the two reports that bound them. The published replay is at https://alhaddia.github.io/headway/ and uses the same sample when the API is not running.
 
 ## Record a live feed
 

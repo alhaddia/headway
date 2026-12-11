@@ -3,5 +3,6 @@ __pycache__
 .pytest_cache
 node_modules
 dist
+web/public/trace.json
 .DS_Store
 data/live.jsonl
